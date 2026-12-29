@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Listrik Indonesia dan ASEAN</title>
+  <meta name="description" content="Dashboard sumber pembangkit listrik dan porsi energi terbarukan di 11 negara ASEAN, 2000 sampai 2024.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d3b2e'/%3E%3Cpath d='M18 4 8 18h7l-1 10 10-14h-7z' fill='%23f2a600'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="kepala">
+    <div class="wadah">
+      <h1>Dashboard Listrik Indonesia dan ASEAN</h1>
+      <p class="pengantar">Dari mana listrik di 11 negara Asia Tenggara berasal, dan seberapa besar porsi energi terbarukannya, dari tahun 2000 sampai 2024.</p>
+
+      <form class="filter" id="filter">
+        <label>
+          <span>Negara</span>
+          <select id="pilih-negara"></select>
+        </label>
+        <label>
+          <span>Tahun</span>
+          <select id="pilih-tahun"></select>
+        </label>
+      </form>
+    </div>
+  </header>
+
+  <main class="wadah">
+    <p class="galat" id="galat" role="alert" hidden></p>
+
+    <section class="ringkasan" aria-label="Ringkasan" aria-live="polite">
+      <div class="angka">
+        <h2>Total produksi listrik</h2>
+        <p class="nilai" id="kpi-total">-</p>
+        <p class="selisih" id="kpi-total-selisih"></p>
+      </div>
+      <div class="angka">
+        <h2>Porsi energi terbarukan</h2>
+        <p class="nilai" id="kpi-terbarukan">-</p>
+        <p class="selisih" id="kpi-terbarukan-selisih"></p>
+      </div>
+      <div class="angka">
+        <h2>Porsi batu bara</h2>
+        <p class="nilai" id="kpi-batubara">-</p>
+        <p class="selisih" id="kpi-batubara-selisih"></p>
+      </div>
+      <div class="angka">
+        <h2>Produksi listrik per orang</h2>
+        <p class="nilai" id="kpi-perorang">-</p>
+        <p class="selisih" id="kpi-perorang-selisih"></p>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="kartu kartu-garis">
+        <h2 id="judul-garis">Tren produksi listrik menurut sumber</h2>
+        <p class="catatan" id="catatan-garis"></p>
+        <div class="kanvas kanvas-garis"><canvas id="chart-garis" role="img"></canvas></div>
+      </section>
+
+      <section class="kartu kartu-pai">
+        <h2 id="judul-pai">Komposisi sumber listrik</h2>
+        <p class="catatan" id="catatan-pai"></p>
+        <div class="kanvas kanvas-pai"><canvas id="chart-pai" role="img"></canvas></div>
+        <ul class="legenda" id="legenda-pai"></ul>
+      </section>
+
+      <section class="kartu kartu-batang">
+        <h2 id="judul-batang">Porsi energi terbarukan di negara ASEAN</h2>
+        <p class="catatan" id="catatan-batang"></p>
+        <div class="kanvas kanvas-batang"><canvas id="chart-batang" role="img"></canvas></div>
+      </section>
+    </div>
+
+    <details class="kartu tabel">
+      <summary id="judul-tabel">Lihat data dalam tabel</summary>
+      <div class="gulir" tabindex="0" role="region" aria-labelledby="judul-tabel">
+        <table>
+          <thead><tr id="kepala-tabel"></tr></thead>
+          <tbody id="isi-tabel"></tbody>
+        </table>
+      </div>
+    </details>
+  </main>
+
+  <footer class="wadah kaki">
+    <p>Sumber data: <a href="https://github.com/owid/energy-data">Our World in Data, Energy Dataset</a> (CC BY 4.0), diolah dari Ember dan Energy Institute.</p>
+    <p>TWh = terawatt-jam, setara 1 miliar kWh. Energi terbarukan mencakup air, bioenergi, panas bumi, surya, dan angin.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" integrity="sha384-QNblkbyxBIEDBeWMlGbRmPym07awAt0w3j/IL6gBfgQ85NJYarUUYonyyUpT8zPS" crossorigin="anonymous"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
