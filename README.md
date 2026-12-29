@@ -2,7 +2,7 @@
 
 Dashboard web satu halaman tentang sumber pembangkit listrik dan porsi energi terbarukan di 11 negara ASEAN, tahun 2000 sampai 2024. Dibuat dengan HTML, CSS, JavaScript, dan [Chart.js](https://www.chartjs.org/).
 
-**Link aplikasi:** _diisi setelah deployment_
+**Link aplikasi:** https://dashboard-listrik-asean.vercel.app
 
 ![Tampilan desktop](screenshots/desktop.png)
 
@@ -77,16 +77,13 @@ npx serve
 
 Lalu buka alamat yang muncul di terminal.
 
-## Deployment ke Vercel
+## Deployment
 
-Proyek ini halaman statis tanpa proses build, jadi bisa di-deploy langsung dari repository:
+Aplikasi di-deploy ke Vercel sebagai halaman statis, tanpa proses build. Untuk memperbarui versi online, jalankan perintah ini dari folder proyek:
 
-1. Buka https://vercel.com/new dan login dengan akun GitHub.
-2. Pilih repository `dashboard-listrik-asean`, lalu klik **Import**.
-3. Biarkan **Framework Preset** di pilihan **Other** dan kosongkan pengaturan build.
-4. Klik **Deploy**.
-
-Setiap push ke branch `main` akan memperbarui aplikasi secara otomatis.
+```bash
+npx vercel --prod
+```
 
 ## Struktur proyek
 
