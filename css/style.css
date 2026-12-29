@@ -34,8 +34,18 @@ h1, h2, p { margin: 0; }
 .kepala {
   background: var(--hijau-tua);
   color: #ffffff;
-  padding-block: 36px 28px;
+  padding-block: 36px 32px;
 }
+
+.kepala-isi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+}
+
+.kepala-isi > div { flex: 1 1 520px; }
 
 h1 {
   font-size: clamp(1.625rem, 1.2rem + 1.9vw, 2.375rem);
@@ -55,7 +65,6 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 24px;
 }
 
 .filter label { display: grid; gap: 4px; }
@@ -75,6 +84,10 @@ h1 {
 }
 
 :focus-visible { outline: 3px solid var(--kuning); outline-offset: 2px; }
+
+/* Saat data gagal dimuat, hanya pesan galat yang tampil */
+.gagal .filter,
+.gagal main > :not(.galat) { display: none; }
 
 /* Ringkasan angka */
 main { padding-block: 24px 8px; }
@@ -205,6 +218,8 @@ tr.terpilih > * { background: #e3f3ec; color: var(--tinta); }
 @media (max-width: 560px) {
   .wadah { padding-inline: 16px; }
   .kepala { padding-block: 28px 22px; }
+  .kepala-isi > div { flex-basis: 100%; }
+  .filter { width: 100%; }
   .filter label { flex: 1 1 130px; }
   .filter select { width: 100%; min-width: 0; }
   .angka { padding: 14px; }

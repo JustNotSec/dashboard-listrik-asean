@@ -77,6 +77,17 @@ npx serve
 
 Lalu buka alamat yang muncul di terminal.
 
+## Deployment ke Vercel
+
+Proyek ini halaman statis tanpa proses build, jadi bisa di-deploy langsung dari repository:
+
+1. Buka https://vercel.com/new dan login dengan akun GitHub.
+2. Pilih repository `dashboard-listrik-asean`, lalu klik **Import**.
+3. Biarkan **Framework Preset** di pilihan **Other** dan kosongkan pengaturan build.
+4. Klik **Deploy**.
+
+Setiap push ke branch `main` akan memperbarui aplikasi secara otomatis.
+
 ## Struktur proyek
 
 ```

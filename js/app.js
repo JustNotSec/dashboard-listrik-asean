@@ -72,17 +72,22 @@ const garisTahun = {
   },
 };
 
-// Nilai di ujung setiap batang.
+// Nilai di ujung setiap batang. Bila tidak muat di luar, nilai ditulis di dalam batang.
 const labelBatang = {
   id: 'labelBatang',
   afterDatasetsDraw(c) {
     const { ctx } = c;
     ctx.save();
     ctx.font = `600 13px ${Chart.defaults.font.family}`;
-    ctx.fillStyle = WARNA.tinta;
     ctx.textBaseline = 'middle';
+    const set = c.data.datasets[0];
     c.getDatasetMeta(0).data.forEach((batang, i) => {
-      ctx.fillText(persen(c.data.datasets[0].data[i]), Math.max(batang.x, c.chartArea.left) + 8, batang.y);
+      const teks = persen(set.data[i]);
+      const ujung = Math.max(batang.x, c.chartArea.left);
+      const muat = ujung + 8 + ctx.measureText(teks).width <= c.width;
+      ctx.textAlign = muat ? 'left' : 'right';
+      ctx.fillStyle = !muat && set.backgroundColor[i] === WARNA.hijau ? '#ffffff' : WARNA.tinta;
+      ctx.fillText(teks, muat ? ujung + 8 : ujung - 8, batang.y);
     });
     ctx.restore();
   },
@@ -211,12 +216,12 @@ function buatChart() {
       },
       scales: {
         x: {
-          title: judulSumbu('Porsi energi terbarukan (%)'),
+          title: judulSumbu('Porsi terbarukan (%)'),
           min: 0,
           max: 100,
           grid: { color: WARNA.kisi },
           border: { display: false },
-          ticks: { stepSize: 20, callback: (v) => `${v}%` },
+          ticks: { stepSize: 20, maxRotation: 0, callback: (v) => `${v}%` },
         },
         y: {
           title: judulSumbu('Negara'),
@@ -250,7 +255,8 @@ function gambarRingkasan(kini, lalu) {
     el(id).textContent = nilai;
     el(`${id}-selisih`).textContent = lalu ? selisih() : 'Tahun pertama dalam data';
   };
-  const tanda = (n, teks) => `${n >= 0 ? '+' : '−'}${teks} dari ${lalu.tahun}`;
+  const tanda = (n, teks) =>
+    Math.abs(n) < 0.05 ? `Sama dengan ${lalu.tahun}` : `${n > 0 ? '+' : '−'}${teks} dari ${lalu.tahun}`;
   const relatif = (kolom) => () => {
     const n = (kini[kolom] / lalu[kolom] - 1) * 100;
     return tanda(n, persen(Math.abs(n)));
@@ -381,6 +387,7 @@ async function mulai() {
       ? 'Data tidak bisa dibaca karena halaman dibuka langsung dari file. Jalankan server lokal dengan perintah "npx serve", lalu buka alamat yang muncul.'
       : 'Dashboard gagal dimuat. Periksa koneksi internet, lalu muat ulang halaman.';
     el('galat').hidden = false;
+    document.body.classList.add('gagal');
   }
 }
 
