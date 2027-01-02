@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Gempa Bumi Indonesia 2000–2026</title>
+  <meta name="description" content="Lokasi, jumlah, dan kedalaman gempa bumi magnitudo 5 ke atas di Indonesia, 2000 sampai 2026, dari katalog USGS.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f4558'/%3E%3Cpath d='M3 17h6l3-9 5 17 4-12 2 4h6' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="kepala">
+    <div class="wadah kepala-isi">
+      <div>
+        <h1>Gempa Bumi di Indonesia, 2000–2026</h1>
+        <p class="pengantar">Di mana gempa magnitudo 5 ke atas terjadi, seberapa dalam sumbernya, dan tahun mana yang paling ramai. Data dari katalog gempa USGS.</p>
+      </div>
+
+      <form class="filter" id="filter">
+        <label>
+          <span>Wilayah</span>
+          <select id="pilih-wilayah">
+            <option value="">Semua wilayah</option>
+          </select>
+        </label>
+        <label>
+          <span>Magnitudo minimum</span>
+          <select id="pilih-mag">
+            <option value="5">M ≥ 5,0</option>
+            <option value="5.5">M ≥ 5,5</option>
+            <option value="6">M ≥ 6,0</option>
+            <option value="6.5">M ≥ 6,5</option>
+            <option value="7">M ≥ 7,0</option>
+          </select>
+        </label>
+      </form>
+    </div>
+  </header>
+
+  <main class="wadah">
+    <p class="galat" id="galat" role="alert" hidden>Dashboard gagal dimuat. Periksa koneksi internet, lalu muat ulang halaman.</p>
+
+    <section class="ringkasan muncul" aria-label="Ringkasan">
+      <div class="angka">
+        <h2>Jumlah gempa</h2>
+        <p class="nilai" id="kpi-jumlah">0</p>
+        <p class="ket" id="kpi-jumlah-ket"></p>
+      </div>
+      <div class="angka">
+        <h2>Rata-rata per tahun</h2>
+        <p class="nilai" id="kpi-rata">0</p>
+        <p class="ket">2000–2026</p>
+      </div>
+      <div class="angka">
+        <h2>Gempa dangkal</h2>
+        <p class="nilai" id="kpi-dangkal">0</p>
+        <p class="ket">Kedalaman &lt; 70 km</p>
+      </div>
+      <div class="angka">
+        <h2>Gempa terkuat</h2>
+        <p class="nilai" id="kpi-kuat">0</p>
+        <p class="ket" id="kpi-kuat-ket"></p>
+      </div>
+    </section>
+
+    <section class="kartu kartu-peta muncul">
+      <h2 id="judul-peta">Lokasi gempa di Indonesia menurut kedalaman</h2>
+      <p class="catatan">Setiap titik adalah satu gempa. Klik nama kedalaman untuk menyembunyikan atau menampilkannya.</p>
+      <div class="kanvas kanvas-peta"><canvas id="chart-peta" role="img"></canvas></div>
+      <p class="skala" id="skala"></p>
+    </section>
+
+    <div class="grid muncul">
+      <section class="kartu kartu-garis">
+        <h2 id="judul-garis">Jumlah gempa per tahun</h2>
+        <p class="catatan" id="catatan-garis"></p>
+        <div class="kanvas kanvas-garis"><canvas id="chart-garis" role="img"></canvas></div>
+      </section>
+
+      <section class="kartu">
+        <h2 id="judul-donat">Kedalaman gempa</h2>
+        <p class="catatan">Makin dangkal sumbernya, umumnya makin kuat guncangan di permukaan untuk magnitudo yang sama.</p>
+        <div class="kanvas kanvas-donat"><canvas id="chart-donat" role="img"></canvas></div>
+        <ul class="legenda" id="legenda-donat"></ul>
+      </section>
+    </div>
+
+    <div class="grid grid-bawah muncul">
+      <section class="kartu">
+        <h2>Jumlah gempa per wilayah</h2>
+        <p class="catatan" id="catatan-batang"></p>
+        <div class="kanvas kanvas-batang"><canvas id="chart-batang" role="img"></canvas></div>
+      </section>
+
+      <section class="kartu">
+        <h2 id="judul-tabel">10 gempa terkuat</h2>
+        <div class="gulir" tabindex="0" role="region" aria-labelledby="judul-tabel">
+          <table>
+            <thead>
+              <tr><th scope="col">M</th><th scope="col">Tanggal</th><th scope="col">Kedalaman</th><th scope="col">Lokasi</th></tr>
+            </thead>
+            <tbody id="isi-tabel"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wadah kaki">
+    <p><strong>Sumber data:</strong> USGS Earthquake Catalog, <a href="https://earthquake.usgs.gov/earthquakes/search/">https://earthquake.usgs.gov/earthquakes/search/</a>, diambil 2 Januari 2027. Garis pantai: <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+    <p>Gempa dihitung bila daratan terdekat dari pusatnya adalah Indonesia, paling jauh 500 km. Wilayah mengikuti pulau terdekat, termasuk gempa di laut. Waktu dalam UTC.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" integrity="sha384-QNblkbyxBIEDBeWMlGbRmPym07awAt0w3j/IL6gBfgQ85NJYarUUYonyyUpT8zPS" crossorigin="anonymous"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

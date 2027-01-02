@@ -1,0 +1,4 @@
+# Laporan dan slide dikumpulkan lewat LMS, bukan lewat GitHub
+dokumen/
+.vercel
+.env*
